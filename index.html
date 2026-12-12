@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4e89">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>التقديرات والملاحظات</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:#f4f6fa;color:#1c2333;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;overflow:hidden}
+header{flex:none;background:#1d4e89;color:#fff;padding:8px 12px;font-size:17px;font-weight:700}
+.tw{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+thead th{position:sticky;top:0;background:#eef2f9;font-size:13px;z-index:1;padding:6px 2px;border-bottom:1px solid #d3dbe9}
+td{border-bottom:1px solid #e6eaf2;padding:4px 2px;text-align:center;vertical-align:middle;height:54px}
+td.i{color:#889;font-size:12px}
+input[type=text],input[type=number],textarea.nmi{font:inherit;width:100%;padding:6px 3px;border:1px solid #c5cddd;border-radius:6px;background:#fff;color:#1c2333;min-width:0}
+textarea.nmi{display:block;resize:none;overflow:hidden;text-align:right;padding:3px 6px;font-size:15px;line-height:1.2;height:44px}
+td input.mk{text-align:center;font-size:19px;font-weight:700;height:44px;padding:4px 2px}
+input.bad{border-color:#d33;background:#fff0f0}
+.rem{display:inline-block;max-width:100%;padding:4px 6px;border-radius:12px;background:#e6f2ea;color:#14633c;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rem:empty{display:none}
+.addbar{display:flex;gap:8px;align-items:center;padding:10px 8px;background:#f4f6fa;border-top:1px solid #d3dbe9}
+.addbar input{width:70px;text-align:center;font-size:17px;height:40px}
+.addbar button{padding:8px 14px}
+.addbar .cnt{margin-inline-start:auto;color:#667;font-size:13px}
+button{font:inherit;border:0;border-radius:8px;padding:8px 4px;background:#1d4e89;color:#fff;cursor:pointer}
+button.g{background:#e8edf6;color:#1d4e89}
+button.r{background:#fde8e8;color:#b3261e}
+button.ok{background:#1f7a4d}
+footer{flex:none;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #d3dbe9}
+footer button{flex:1;font-size:13px;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.ov[hidden]{display:none}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border-radius:16px 16px 0 0;padding:14px}
+.sheet h3{margin:0 0 8px;color:#1d4e89}
+.sheet h4{margin:14px 0 4px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row input[type=number].s{width:90px;text-align:center}
+.row button{flex:none;width:40px}
+.row button.w{width:auto;padding:8px 14px}
+.sheet textarea.bt{width:100%;min-height:150px;font:inherit;padding:8px;border:1px solid #c5cddd;border-radius:8px}
+.hint{font-size:12.5px;color:#667;margin:4px 0}
+label.ck{display:flex;gap:4px;align-items:center}
+.acts{display:flex;gap:8px;margin-top:14px}.acts button{flex:1}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c2333;color:#fff;padding:9px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:.95}
+header .hint-d{display:none}
+/* وضع سطح المكتب: يُفعَّل تلقائيًا على الشاشات العريضة */
+@media (min-width:820px){
+html{background:#e3e8f1}
+body{max-width:1000px;margin:0 auto;box-shadow:0 0 24px rgba(0,0,0,.12);font-size:16px}
+header{font-size:20px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+header .hint-d{display:inline;font-size:13px;font-weight:400;opacity:.85}
+col:nth-child(1){width:50px!important}
+col:nth-child(3),col:nth-child(4),col:nth-child(5){width:110px!important}
+col:nth-child(6){width:150px!important}
+thead th{font-size:15px;padding:10px 4px}
+td{height:52px;padding:4px 6px}
+textarea.nmi{font-size:17px;padding:5px 10px}
+td input.mk{font-size:20px;height:42px}
+tbody tr:hover td{background:#f5f8fd}
+.rem{font-size:15px;padding:5px 14px}
+footer{justify-content:center;gap:12px;padding:12px}
+footer button{flex:none;min-width:150px;font-size:15px;padding:10px 16px}
+footer button:hover,.addbar button:hover{filter:brightness(1.08)}
+.ov{align-items:center}
+.sheet{border-radius:16px;max-width:600px}
+.addbar input{width:90px}
+}
+</style>
+</head>
+<body>
+<header><span>📝 التقديرات والملاحظات</span><span class="hint-d">Tab أو ↑↓ للتنقل · Ctrl+V للصق من إكسل</span></header>
+
+<div class="tw">
+<table>
+<colgroup><col style="width:24px"><col><col style="width:54px"><col style="width:54px"><col style="width:54px"><col style="width:64px"></colgroup>
+<thead><tr><th>#</th><th>الاسم واللقب</th><th>ت م</th><th>فرض</th><th>اختبار</th><th>التقدير</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+<div class="addbar"><span>إضافة</span><input type="number" id="addN" min="1" value="5"><span>أسطر</span><button onclick="addRows()">إضافة</button><span class="cnt">العدد: <b id="rowTotal"></b></span></div>
+</div>
+
+<footer>
+<button class="ok" onclick="copyAll(true)">نسخ الكل</button>
+<button class="ok" onclick="copyAll(false)">التقديرات</button>
+<button class="r" onclick="clearMarks()">مسح</button>
+<button class="g" onclick="openSet()">⚙️</button>
+</footer>
+
+<div class="ov" id="ovSet" hidden onclick="if(event.target===this)closeSet()">
+<div class="sheet">
+<h3>⚙️ الإعدادات</h3>
+
+<button class="g" style="width:100%" onclick="trimRows()">حذف الأسطر الفارغة من النهاية</button>
+
+<h4>مجالات التقدير (أدنى معدل ← التقدير)</h4>
+<div id="levels"></div>
+<button class="g" style="width:100%" onclick="addLevel()">+ إضافة تقدير</button>
+
+<h4>معادلة المعدل</h4>
+<div class="hint">cont = ت م · fard = الفرض · exam = الاختبار</div>
+<input type="text" id="formula" dir="ltr" style="text-align:left" oninput="setFormula(this.value)">
+
+<h4>صيغة النسخ</h4>
+<div class="row">
+<label class="ck"><input type="checkbox" id="inclName" onchange="saveOpts()"> الاسم</label>
+<label class="ck"><input type="checkbox" id="inclRem" onchange="saveOpts()"> التقدير</label>
+</div>
+
+<div class="acts"><button class="r" onclick="resetAll()">إعادة الضبط</button><button onclick="closeSet()">إغلاق</button></div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const KEY='taqdirat_v6';
+const blank=()=>({name:'',cont:'',fard:'',exam:''});
+const mkRows=n=>Array.from({length:n},blank);
+const DEF={
+  rows:mkRows(35),
+  levels:[{min:17,label:'ممتاز'},{min:15.49,label:'جيد جدا'},{min:13,label:'جيد'},{min:10,label:'مقبول'},{min:0,label:'ضعيف'}],
+  formula:'((cont+fard)/2+exam*2)/3',
+  opts:{name:true,rem:true}
+};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.rows){
+  // انتقال من الإصدار السابق إن وُجد
+  for(const k of ['taqdirat_v5','taqdirat_v4','taqdirat_v3','taqdirat_v2']){try{const o=JSON.parse(localStorage.getItem(k));if(o&&o.rows){S=o;break}}catch(e){}}
+}
+if(!S||!S.rows)S=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+function num(v){
+  v=String(v).trim().replace(',','.');
+  if(v==='')return null;
+  const x=Number(v);
+  return isNaN(x)?NaN:x;
+}
+const okMark=v=>v!==null&&!isNaN(v)&&v>=0&&v<=20;
+
+let fn=null,fnBad=false;
+function compile(){
+  fn=null;fnBad=false;
+  const f=S.formula||'';
+  const rest=f.replace(/cont|fard|exam/g,'');
+  if(!f.trim()||!/^[0-9+\-*\/().\s]*$/.test(rest)){fnBad=true;return}
+  try{fn=new Function('cont','fard','exam','return ('+f+')')}catch(e){fnBad=true}
+}
+function calc(r){
+  if(!fn)return null;
+  const c=num(r.cont),f=num(r.fard),e=num(r.exam);
+  if(!okMark(c)||!okMark(f)||!okMark(e))return null;
+  let a;try{a=fn(c,f,e)}catch(x){return null}
+  if(typeof a!=='number'||!isFinite(a))return null;
+  return Math.round(a*100)/100;
+}
+function levelOf(a){
+  if(a===null)return '';
+  const L=S.levels.filter(l=>l.label!==''&&!isNaN(Number(l.min))).sort((x,y)=>y.min-x.min);
+  for(const l of L){if(a>=Number(l.min))return l.label}
+  return '';
+}
+
+function fit(t){let z=15;t.style.fontSize=z+'px';while(t.scrollHeight>t.clientHeight+1&&z>9){z--;t.style.fontSize=z+'px'}}
+window.addEventListener('resize',()=>document.querySelectorAll('textarea.nmi').forEach(fit));
+function renderRows(){
+  $('tbody').innerHTML=S.rows.map((r,i)=>
+    `<tr><td class="i">${i+1}</td>
+    <td class="nm"><textarea class="nmi" rows="1" data-i="${i}" data-f="name" oninput="S.rows[${i}].name=this.value;save();fit(this)" onkeydown="nameKey(event)">${esc(r.name)}</textarea></td>`+
+    ['cont','fard','exam'].map(k=>`<td><input type="text" inputmode="decimal" class="mk" data-i="${i}" data-f="${k}" value="${esc(r[k])}" oninput="S.rows[${i}].${k}=this.value;save();refresh()" onkeydown="nextOnEnter(event)"></td>`).join('')+
+    `<td><span class="rem" id="t${i}"></span></td></tr>`).join('');
+  document.querySelectorAll('textarea.nmi').forEach(fit);
+  $('rowTotal').textContent=S.rows.length;
+  refresh();
+}
+function refresh(){
+  S.rows.forEach((r,i)=>{const el=$('t'+i);if(el)el.textContent=levelOf(calc(r))});
+  document.querySelectorAll('input.mk').forEach(inp=>{
+    const v=num(inp.value);
+    inp.classList.toggle('bad',v!==null&&!okMark(v));
+  });
+}
+function nameKey(e){
+  if(e.key!=='Enter')return;
+  e.preventDefault();
+  const m=e.target.closest('tr').querySelector('input.mk');
+  if(m)m.focus();
+}
+function nextOnEnter(e){
+  if(e.key!=='Enter')return;
+  e.preventDefault();
+  const all=[...document.querySelectorAll('input.mk')];
+  const k=all.indexOf(e.target);
+  if(all[k+1])all[k+1].focus();
+}
+
+/* settings */
+function openSet(){renderSettings();$('ovSet').hidden=false}
+function closeSet(){$('ovSet').hidden=true}
+function renderSettings(){
+  $('levels').innerHTML=S.levels.map((l,i)=>
+    `<div class="row"><span>من</span><input type="number" step="any" class="s" value="${esc(l.min)}" oninput="S.levels[${i}].min=this.value;save();refresh()">
+    <input type="text" value="${esc(l.label)}" oninput="S.levels[${i}].label=this.value;save();refresh()">
+    <button class="r" onclick="delLevel(${i})">✕</button></div>`).join('');
+  $('formula').value=S.formula;
+  $('formula').classList.toggle('bad',fnBad);
+  $('inclName').checked=S.opts.name;$('inclRem').checked=S.opts.rem;
+}
+function addRows(){
+  const n=parseInt($('addN').value,10);
+  if(!n||n<1)return toast('أدخل عددًا صحيحًا');
+  S.rows=S.rows.concat(mkRows(n));
+  save();renderRows();const tw=document.querySelector('.tw');tw.scrollTop=tw.scrollHeight;toast('أُضيف '+n+' سطرًا');
+}
+function trimRows(){
+  const empty=r=>!r.name&&!r.cont&&!r.fard&&!r.exam;
+  while(S.rows.length>1&&empty(S.rows[S.rows.length-1]))S.rows.pop();
+  save();renderRows();renderSettings();
+}
+function addLevel(){S.levels.push({min:0,label:''});save();renderSettings()}
+function delLevel(i){S.levels.splice(i,1);save();renderSettings();refresh()}
+function setFormula(v){S.formula=v;compile();$('formula').classList.toggle('bad',fnBad);save();refresh()}
+function saveOpts(){S.opts={name:$('inclName').checked,rem:$('inclRem').checked};save()}
+function resetAll(){
+  if(!confirm('إعادة كل شيء إلى الوضع الافتراضي؟'))return;
+  S=JSON.parse(JSON.stringify(DEF));save();compile();renderSettings();renderRows();
+}
+
+/* clear */
+function clearMarks(){
+  if(!confirm('مسح كل العلامات؟'))return;
+  S.rows.forEach(r=>{r.cont='';r.fard='';r.exam=''});save();renderRows();
+}
+
+/* copy */
+function lineOf(r){
+  const a=calc(r),p=[];
+  if(a===null)return '';
+  if(S.opts.name&&r.name)p.push(r.name.trim());
+  if(S.opts.rem)p.push(levelOf(a));
+  return p.join(' - ');
+}
+function copyAll(full){
+  const L=[];
+  S.rows.forEach(r=>{
+    const a=calc(r);if(a===null)return;
+    const t=full?lineOf(r):levelOf(a);
+    if(t)L.push(t);
+  });
+  L.length?copy(L.join('\n')):toast('لا توجد بيانات');
+}
+function copy(t){
+  const ok=()=>toast('تم النسخ ✓');
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok));
+  }else fb(t,ok);
+}
+function fb(t,ok){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');ok()}catch(e){toast('تعذّر النسخ')}
+  ta.remove();
+}
+let tm;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1400)}
+
+/* لصق من إكسل: من أي خلية، يتوزع على الأسطر والأعمدة */
+const FIELDS=['name','cont','fard','exam'];
+$('tbody').addEventListener('paste',e=>{
+  const t=e.target,f=t.dataset&&t.dataset.f;
+  if(!f)return;
+  const txt=(e.clipboardData||window.clipboardData).getData('text');
+  if(!/[\t\n]/.test(txt.replace(/[\r\n]+$/,'')))return; // قيمة واحدة: لصق عادي
+  e.preventDefault();
+  const lines=txt.replace(/\r/g,'').replace(/\n+$/,'').split('\n');
+  const i0=parseInt(t.dataset.i,10),c0=FIELDS.indexOf(f);
+  lines.forEach((ln,di)=>{
+    const i=i0+di;
+    while(S.rows.length<=i)S.rows.push(blank());
+    ln.split('\t').forEach((cell,dj)=>{
+      const fld=FIELDS[c0+dj];
+      if(!fld)return;
+      let v=cell.trim().replace(/^"(.*)"$/,'$1');
+      if(fld!=='name')v=v.replace(',','.');
+      S.rows[i][fld]=v;
+    });
+  });
+  save();
+  const tw=document.querySelector('.tw'),st=tw.scrollTop;
+  renderRows();tw.scrollTop=st;
+  toast('تم اللصق: '+lines.length+' سطرًا');
+});
+
+/* لوحة المفاتيح (الحاسوب): ↑↓ للتنقل في نفس العمود، وتحديد القيمة عند الدخول للخلية */
+$('tbody').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+  const t=e.target,f=t.dataset&&t.dataset.f;
+  if(!f)return;
+  const i=parseInt(t.dataset.i,10)+(e.key==='ArrowDown'?1:-1);
+  const n=document.querySelector('[data-i="'+i+'"][data-f="'+f+'"]');
+  if(n){e.preventDefault();n.focus();if(n.select)n.select()}
+});
+if(window.matchMedia&&matchMedia('(pointer:fine)').matches){
+  $('tbody').addEventListener('focusin',e=>{if(e.target.classList.contains('mk'))e.target.select()});
+}
+
+compile();renderRows();
+
+/* PWA: العمل دون اتصال (يتطلب https أو localhost) */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
